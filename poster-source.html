@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The High Agency Quest Map — 18×24 Print Master</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: 18in 24in;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html, body {
+    width: 18in;
+    height: 24in;
+    overflow: hidden;
+    background: #89c4e1;
+    font-family: 'Nunito', sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .poster {
+    position: relative;
+    width: 18in;
+    height: 24in;
+    overflow: hidden;
+  }
+  .bg-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* Subtle decorative storybook inner frame */
+  .frame-border {
+    position: absolute;
+    inset: 0.34in;
+    border: 0.045in solid rgba(255, 248, 228, 0.82);
+    border-radius: 0.28in;
+    box-shadow: inset 0 0 0 0.025in rgba(74, 51, 31, 0.35), 0 0 0 0.02in rgba(74, 51, 31, 0.25);
+    pointer-events: none;
+    z-index: 30;
+  }
+
+  /* ===== TOP HEADER BANNER ===== */
+  .header {
+    position: absolute;
+    top: 0.56in;
+    left: 0.6in;
+    right: 0.6in;
+    text-align: center;
+    z-index: 20;
+  }
+  .title {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 1.18in;
+    line-height: 1.02;
+    letter-spacing: 0.02em;
+    color: #FFD94A;
+    text-transform: uppercase;
+    -webkit-text-stroke: 0.055in #2D2238;
+    paint-order: stroke fill;
+    filter: drop-shadow(0 0.08in 0.1in rgba(28, 22, 42, 0.42));
+  }
+  .subtitle-pill {
+    display: inline-block;
+    margin-top: 0.14in;
+    padding: 0.11in 0.38in;
+    background: rgba(255, 250, 236, 0.94);
+    border: 0.035in solid #3A2C4A;
+    border-radius: 999px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 0.34in;
+    color: #2B2236;
+    box-shadow: 0 0.06in 0.16in rgba(25, 20, 40, 0.22);
+  }
+  .subtitle-pill .stuck {
+    color: #257A48;
+    font-weight: 700;
+  }
+  .subtitle-pill .doing {
+    color: #C92A49;
+    font-weight: 700;
+  }
+
+  /* ===== DO-IT CASTLE RIBBON & PLAQUE ===== */
+  .castle-ribbon-wrap {
+    position: absolute;
+    top: 2.95in;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 22;
+    width: 7.4in;
+  }
+  .castle-plaque {
+    display: inline-block;
+    background: #FFD84D;
+    border: 0.04in solid #342542;
+    border-radius: 0.14in;
+    padding: 0.05in 0.28in;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 0.28in;
+    letter-spacing: 0.06em;
+    color: #2B1F38;
+    box-shadow: 0 0.05in 0.12in rgba(0,0,0,0.28);
+    margin-bottom: -0.06in;
+    position: relative;
+    z-index: 2;
+  }
+  .castle-banner {
+    background: linear-gradient(180deg, #D93855 0%, #B8233E 100%);
+    border: 0.045in solid #342542;
+    border-radius: 0.18in;
+    padding: 0.14in 0.44in;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 0.42in;
+    color: #FFFDF7;
+    box-shadow: 0 0.09in 0.22in rgba(25, 16, 36, 0.36);
+    text-shadow: 0 0.025in 0 rgba(52, 18, 28, 0.55);
+  }
+
+  /* ===== STORYBOOK STEP CARDS ===== */
+  .card {
+    position: absolute;
+    width: 5.55in;
+    background: linear-gradient(180deg, rgba(255, 252, 242, 0.96) 0%, rgba(253, 245, 224, 0.95) 100%);
+    border: 0.05in solid var(--accent);
+    border-radius: 0.26in;
+    padding: 0.24in 0.30in 0.24in 0.44in;
+    box-shadow:
+      0 0.10in 0.24in rgba(24, 30, 22, 0.30),
+      inset 0 0 0 0.025in rgba(255, 255, 255, 0.85);
+    z-index: 20;
+  }
+  .card.right-badge {
+    padding: 0.24in 0.44in 0.24in 0.30in;
+  }
+  .card-title {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 0.36in;
+    line-height: 1.12;
+    color: #241E2E;
+    margin-bottom: 0.08in;
+  }
+  .card-title .hl {
+    color: var(--accent-dark);
+  }
+  .card-body {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.245in;
+    line-height: 1.28;
+    color: #3E3647;
+  }
+  .badge {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0.84in;
+    height: 0.84in;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 30%, var(--accent-light), var(--accent));
+    border: 0.05in solid #2C2238;
+    color: #FFFFFF;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 0.46in;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0.06in 0.14in rgba(20, 16, 30, 0.36);
+    text-shadow: 0 0.03in 0 rgba(0, 0, 0, 0.28);
+  }
+  .card.badge-left .badge {
+    left: -0.44in;
+  }
+  .card.badge-right .badge {
+    right: -0.44in;
+  }
+
+  /* Positioned carefully along the S-curve landmarks without covering hero art! */
+  /* Step 6: Upper Right — above fox & owl bridge */
+  .step-6 {
+    top: 7.25in;
+    right: 0.62in;
+    --accent: #7A4BB8;
+    --accent-light: #9E72D9;
+    --accent-dark: #6335A1;
+  }
+  /* Step 5: Upper Left — cleanly beside treehouse */
+  .step-5 {
+    top: 8.65in;
+    left: 0.62in;
+    --accent: #2B7CD3;
+    --accent-light: #55A2F2;
+    --accent-dark: #1E60AA;
+  }
+  /* Step 4: Mid Right — below stream, cleanly above magnifying glass */
+  .step-4 {
+    top: 12.10in;
+    right: 0.62in;
+    --accent: #45A148;
+    --accent-light: #6AC76E;
+    --accent-dark: #2F7D32;
+  }
+  /* Step 3: Mid Left — cleanly above mountain peak */
+  .step-3 {
+    top: 12.60in;
+    left: 0.62in;
+    --accent: #E6A117;
+    --accent-light: #FFD057;
+    --accent-dark: #B57805;
+  }
+  /* Step 2: Lower Right — beside origami archway & stepping stones */
+  .step-2 {
+    top: 16.40in;
+    right: 0.62in;
+    --accent: #E86E2C;
+    --accent-light: #FF9457;
+    --accent-dark: #C44F14;
+  }
+  /* Step 1: Lower Left — stepping out of Stuck Swamp */
+  .step-1 {
+    top: 16.55in;
+    left: 0.62in;
+    --accent: #D93B52;
+    --accent-light: #F7687D;
+    --accent-dark: #B32439;
+  }
+
+  /* ===== HERO SPEECH BUBBLE ===== */
+  .speech-bubble {
+    position: absolute;
+    bottom: 3.45in;
+    left: 9.80in;
+    background: #FFFDF7;
+    border: 0.045in solid #2C2238;
+    border-radius: 0.24in;
+    padding: 0.13in 0.30in;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 0.38in;
+    color: #241E2E;
+    box-shadow: 0 0.07in 0.16in rgba(20, 20, 25, 0.28);
+    z-index: 24;
+  }
+  .speech-bubble::before {
+    content: "";
+    position: absolute;
+    left: -0.22in;
+    top: 56%;
+    border-top: 0.14in solid transparent;
+    border-bottom: 0.14in solid transparent;
+    border-right: 0.24in solid #2C2238;
+  }
+  .speech-bubble::after {
+    content: "";
+    position: absolute;
+    left: -0.15in;
+    top: 58%;
+    border-top: 0.10in solid transparent;
+    border-bottom: 0.10in solid transparent;
+    border-right: 0.19in solid #FFFDF7;
+  }
+
+  /* ===== STUCK SWAMP SIGNS & LABEL ===== */
+  .swamp-sign {
+    position: absolute;
+    background: linear-gradient(180deg, #C79A63 0%, #A97A45 100%);
+    border: 0.04in solid #3A2512;
+    border-radius: 0.10in;
+    padding: 0.09in 0.20in;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 0.225in;
+    line-height: 1.15;
+    color: #261708;
+    text-align: center;
+    box-shadow: 0 0.06in 0.14in rgba(15, 18, 12, 0.38);
+    z-index: 22;
+  }
+  .sign-1 { bottom: 2.55in; left: 0.68in; transform: rotate(-4deg); width: 2.75in; }
+  .sign-2 { bottom: 2.15in; left: 3.72in; transform: rotate(3.5deg); width: 1.75in; }
+  .sign-3 { bottom: 2.25in; right: 3.45in; transform: rotate(-2.5deg); width: 2.95in; }
+  .sign-4 { bottom: 2.55in; right: 0.65in; transform: rotate(4deg); width: 2.55in; }
+
+  .swamp-title {
+    position: absolute;
+    bottom: 1.08in;
+    left: 0.68in;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 0.56in;
+    letter-spacing: 0.04em;
+    color: #FFFDF7;
+    -webkit-text-stroke: 0.04in #1C3123;
+    paint-order: stroke fill;
+    filter: drop-shadow(0 0.05in 0.08in rgba(0, 0, 0, 0.45));
+    z-index: 24;
+  }
+
+  /* ===== FOOTER CREDIT PILL ===== */
+  .footer-pill {
+    position: absolute;
+    bottom: 0.50in;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(24, 34, 28, 0.88);
+    border: 0.025in solid rgba(255, 248, 228, 0.55);
+    border-radius: 999px;
+    padding: 0.09in 0.36in;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.19in;
+    color: #F6F1E3;
+    white-space: nowrap;
+    z-index: 26;
+  }
+</style>
+</head>
+<body>
+  <div class="poster">
+    <img class="bg-art" src="assets/quest-artwork-base.jpg" alt="Storybook fantasy quest landscape">
+    <div class="frame-border"></div>
+
+    <!-- Header -->
+    <div class="header">
+      <div class="title">THE HIGH AGENCY QUEST</div>
+      <div class="subtitle-pill">
+        Find your way from <span class="stuck">STUCK</span> to <span class="doing">DOING</span>, one brave step at a time!
+      </div>
+    </div>
+
+    <!-- Castle Finish Banner -->
+    <div class="castle-ribbon-wrap">
+      <div class="castle-plaque">DO-IT CASTLE</div>
+      <div class="castle-banner">“I can make things happen.”</div>
+    </div>
+
+    <!-- 6 Quest Steps -->
+    <div class="card badge-left step-6">
+      <div class="badge">6</div>
+      <div class="card-title">Ask for help, then keep going</div>
+      <div class="card-body">Asking is a power move.</div>
+    </div>
+
+    <div class="card right-badge badge-right step-5">
+      <div class="badge">5</div>
+      <div class="card-title">Grown-ups are figuring it out too</div>
+      <div class="card-body">Nobody has it all solved. You can build things too!</div>
+    </div>
+
+    <div class="card badge-left step-4">
+      <div class="badge">4</div>
+      <div class="card-title">Oops = clues</div>
+      <div class="card-body">Every mistake teaches you something.</div>
+    </div>
+
+    <div class="card right-badge badge-right step-3">
+      <div class="badge">3</div>
+      <div class="card-title">Hard isn’t impossible</div>
+      <div class="card-body">Ask: what would need to change?</div>
+    </div>
+
+    <div class="card badge-left step-2">
+      <div class="badge">2</div>
+      <div class="card-title">Try one tiny step <span class="hl">NOW!</span></div>
+      <div class="card-body">Small moves beat big waiting.</div>
+    </div>
+
+    <div class="card right-badge badge-right step-1">
+      <div class="badge">1</div>
+      <div class="card-title">What’s <span class="hl">REALLY</span> stopping me?</div>
+      <div class="card-body">Some walls are just paper. Poke them.</div>
+    </div>
+
+    <!-- Kid Speech Bubble -->
+    <div class="speech-bubble">Let’s GO!</div>
+
+    <!-- Stuck Swamp Signs -->
+    <div class="swamp-sign sign-1">Someone else<br>will fix it</div>
+    <div class="swamp-sign sign-2">I can’t</div>
+    <div class="swamp-sign sign-3">I’ll wait until<br>someone says yes</div>
+    <div class="swamp-sign sign-4">That’s just<br>how it is</div>
+
+    <div class="swamp-title">STUCK SWAMP</div>
+
+    <!-- Attribution Footer -->
+    <div class="footer-pill">
+      Inspired by “High Agency” by George Mack (highagency.com) · Reimagined from high-agency-quest.vercel.app (CC BY 4.0)
+    </div>
+  </div>
+</body>
+</html>
